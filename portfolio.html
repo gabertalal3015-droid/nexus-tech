@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>معرض الأعمال | Nexus Tech Solution</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;500;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- القائمة العلوية Header -->
+    <header class="navbar">
+        <div class="container">
+            <div class="logo"><a href="index.html">NEXUS<span>TECH</span></a></div>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="index.html">الرئيسية</a></li>
+                    <li><a href="about.html">من نحن</a></li>
+                    <li><a href="services.html">خدماتنا</a></li>
+                    <li><a href="portfolio.html" class="active">أعمالنا</a></li>
+                    <li><a href="contact.html">تواصل معنا</a></li>
+                </ul>
+            </nav>
+            <a href="contact.html" class="btn-primary">اطلب مشروعك</a>
+        </div>
+    </header>
+
+    <!-- معرض الأعمال الرئيسي -->
+    <section class="portfolio-page" style="padding-top: 140px; padding-bottom: 80px;">
+        <div class="container">
+            <div class="section-title">
+                <h2>معرض <span class="highlight">المشاريع والأعمال</span></h2>
+                <p>استعرض أبرز الحلول البرمجية، التصاميم الإبداعية، والعروض التقديمية التي أنجزناها</p>
+            </div>
+
+            <!-- أزرار الفلترة لتصفية المشاريع -->
+            <div class="portfolio-filter">
+                <button class="filter-btn active" onclick="filterProjects('all')">الكل</button>
+                <button class="filter-btn" onclick="filterProjects('software')">أنظمة وبرمجيات</button>
+                <button class="filter-btn" onclick="filterProjects('media')">دعاية وإعلان</button>
+                <button class="filter-btn" onclick="filterProjects('docs')">عروض وأبحاث</button>
+            </div>
+
+            <!-- شبكة عرض المشاريع -->
+            <div class="projects-grid">
+                
+                <!-- مشروع 1: برمجيات -->
+                <div class="project-card project-item software">
+                    <div class="project-img">
+                        <i class="fa-solid fa-database"></i>
+                    </div>
+                    <div class="project-info">
+                        <span class="project-tag">برمجيات وقواعد بيانات</span>
+                        <h3>نظام إدارة شؤون الطلاب</h3>
+                        <p>نظام إداري متكامل يعتمد على C# وSQL Server ومحركات التقارير لإدارة الطلبة والأقسام والأكاديميين.</p>
+                        <div class="tech-stack">
+                            <span>C#</span> <span>SQL Server</span> <span>QuestPDF</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- مشروع 2: دعاية وإعلان -->
+                <div class="project-card project-item media">
+                    <div class="project-img">
+                        <i class="fa-solid fa-tower-cell"></i>
+                    </div>
+                    <div class="project-info">
+                        <span class="project-tag">دعاية وإعلان</span>
+                        <h3>إعلانات شبكة أنور نت</h3>
+                        <p>تصميم كافة المواد الترويجية والبوسترات والشعارات المخصصة للتسويق الشبكي والدعاية الرقمية.</p>
+                        <div class="tech-stack">
+                            <span>Branding</span> <span>Graphic Design</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- مشروع 3: عروض تقديمية وأبحاث -->
+                <div class="project-card project-item docs">
+                    <div class="project-img">
+                        <i class="fa-solid fa-file-powerpoint"></i>
+                    </div>
+                    <div class="project-info">
+                        <span class="project-tag">عروض وأبحاث</span>
+                        <h3>عروض مشاريع التخرج والأبحاث</h3>
+                        <p>إعداد شرائح عروض تقديمية تفاعلية بأسلوب بصري سلس وتوثيق أبحاث النظام وفق المعايير الأكاديمية.</p>
+                        <div class="tech-stack">
+                            <span>PowerPoint</span> <span>Documentation</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- مشروع 4: موقع إلكتروني -->
+                <div class="project-card project-item software">
+                    <div class="project-img">
+                        <i class="fa-solid fa-globe"></i>
+                    </div>
+                    <div class="project-info">
+                        <span class="project-tag">تطوير الويب</span>
+                        <h3>موقع Nexus Tech الرسمي</h3>
+                        <p>بناء واجهة استعراض خدمات وفريق العمل بتصميم تفاعلي سريع ومتوافق مع جميع الهواتف للشاشات.</p>
+                        <div class="tech-stack">
+                            <span>HTML5</span> <span>CSS3</span> <span>JavaScript</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- تذييل الصفحة -->
+    <footer class="footer">
+        <div class="container footer-bottom">
+            <p>جميع الحقوق محفوظة &copy; 2026 NEXUS TECH</p>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+</html>
