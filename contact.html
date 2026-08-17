@@ -42,7 +42,7 @@
                         <i class="fa-brands fa-whatsapp"></i>
                         <div>
                             <h4>واتساب مباشر</h4>
-                            <p><a href="https://wa.me/967770000000" target="_blank">+967 770 000 000</a></p>
+                            <p><a href="https://wa.me/967774248599" target="_blank">+967 774 248 599</a></p>
                         </div>
                     </div>
 
@@ -50,7 +50,7 @@
                         <i class="fa-solid fa-envelope"></i>
                         <div>
                             <h4>البريد الإلكتروني</h4>
-                            <p>contact@nexustech.com</p>
+                            <p><a href="mailto:contact@nexustech.com">contact@nexustech.com</a></p>
                         </div>
                     </div>
 
@@ -58,35 +58,65 @@
                         <i class="fa-solid fa-phone"></i>
                         <div>
                             <h4>رقم الهاتف</h4>
-                            <p>+967 770 000 000</p>
+                            <p><a href="tel:967774248599">+967 774 248 599</a></p>
                         </div>
                     </div>
                 </div>
 
                 <!-- نموذج الإرسال -->
-                <form class="contact-form" onsubmit="event.preventDefault(); alert('تم استلام رسالتك بنجاح!');">
+                <form class="contact-form" onsubmit="sendToWhatsApp(event)">
                     <div class="form-group">
-                        <input type="text" placeholder="الاسم الكامل" required>
+                        <input type="text" id="userName" placeholder="الاسم الكامل" required>
                     </div>
                     <div class="form-group">
-                        <input type="email" placeholder="البريد الإلكتروني أو رقم الهاتف" required>
+                        <input type="text" id="userContact" placeholder="البريد الإلكتروني أو رقم الهاتف" required>
                     </div>
                     <div class="form-group">
-                        <select required>
+                        <select id="userService" required>
                             <option value="" disabled selected>اختر الخدمة المطلوبة</option>
-                            <option value="software">تطوير نظام / موقع برمجي</option>
-                            <option value="presentation">إعداد عروض تقديمية وأبحاث</option>
-                            <option value="design">تصميم دعاية وإعلان</option>
+                            <option value="تطوير نظام / موقع برمجي">تطوير نظام / موقع برمجي</option>
+                            <option value="إعداد عروض تقديمية وأبحاث">إعداد عروض تقديمية وأبحاث</option>
+                            <option value="تصميم دعاية وإعلان">تصميم دعاية وإعلان</option>
                         </select>
                     </div>
                     <div class="form-group">
-                        <textarea rows="5" placeholder="تفاصيل المشروع أو الاستفسار..." required></textarea>
+                        <textarea id="userDetails" rows="5" placeholder="تفاصيل المشروع أو الاستفسار..." required></textarea>
                     </div>
                     <button type="submit" class="btn-primary" style="width: 100%;">إرسال الطلب</button>
                 </form>
             </div>
         </div>
     </section>
+
+    <!-- كود التحويل للواتساب -->
+    <script>
+    function sendToWhatsApp(event) {
+        event.preventDefault();
+
+        // رقم الهاتف بالتنسيق الدولي بدون علامة +
+        const phoneNumber = "967774248599";
+
+        // جلب البيانات من المدخلات
+        const name = document.getElementById('userName').value;
+        const contact = document.getElementById('userContact').value;
+        const serviceSelect = document.getElementById('userService');
+        const service = serviceSelect.options[serviceSelect.selectedIndex].text;
+        const details = document.getElementById('userDetails').value;
+
+        // صياغة الرسالة
+        const message = `مرحباً، لدي طلب جديد من الموقع:%0A%0A` +
+                        `👤 *الاسم الكامل:* ${encodeURIComponent(name)}%0A` +
+                        `📞 *التواصل:* ${encodeURIComponent(contact)}%0A` +
+                        `🛠️ *الخدمة المطلوبة:* ${encodeURIComponent(service)}%0A` +
+                        `📝 *التفاصيل:* ${encodeURIComponent(details)}`;
+
+        // رابط الواتساب
+        const whatsappURL = `https://wa.me/${phoneNumber}?text=${message}`;
+
+        // فتح الواتساب في نافذة جديدة
+        window.open(whatsappURL, '_blank');
+    }
+    </script>
 
 </body>
 </html>
